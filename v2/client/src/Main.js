@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { io } from 'socket.io/client-dist/socket.io';
+import { io } from 'socket.io-client';
 
 import Slides from './components/slide/Slides';
 import AppBar from './components/AppBar';
