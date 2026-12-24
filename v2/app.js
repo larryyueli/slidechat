@@ -70,10 +70,7 @@ morgan.token('body', (req) => {
 	);
 
 	try {
-		const dbClient = await MongoClient.connect(CONNECTION_STRING, {
-			useUnifiedTopology: true,
-			useNewUrlParser: true,
-		});
+		const dbClient = await MongoClient.connect(CONNECTION_STRING);
 		const slideChat = dbClient.db('slidechat');
 		app.locals.slides = slideChat.collection('slides');
 		app.locals.courses = slideChat.collection('courses');

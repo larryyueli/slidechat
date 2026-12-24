@@ -142,7 +142,7 @@ const addQuestion = async (req, res) => {
 					lastActive: time,
 				},
 			},
-			{ projection: { pages: 1 } }
+			{ projection: { pages: 1 }, includeResultMetadata: true }
 		);
 		if (!updateRes.ok) {
 			throw 'question update error';
