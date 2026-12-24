@@ -80,7 +80,7 @@ const addChat = async (req, res) => {
 				},
 			}
 		);
-		if (!updateRes.result.ok) {
+		if (!updateRes.acknowledged) {
 			throw 'chat update error';
 		}
 		res.send();
@@ -128,7 +128,7 @@ const modifyChat = async (req, res) => {
 			}
 		);
 
-		if (!updateRes.result.ok) {
+		if (!updateRes.acknowledged) {
 			throw 'chat modify error';
 		}
 		res.send();
@@ -174,7 +174,7 @@ const deleteOwnChat = async (req, res) => {
 			}
 		);
 
-		if (!updateRes.result.ok) {
+		if (!updateRes.acknowledged) {
 			throw 'delete own chat error';
 		}
 		res.send();

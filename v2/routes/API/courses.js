@@ -71,7 +71,7 @@ const createCourse = async (req, res) => {
 			notAllowDownload: !downloadable,
 		});
 
-		const cid = insertRes.ops[0]._id.toHexString();
+		const cid = insertRes.insertedId.toHexString();
 
 		const updateRes = await users.updateOne(
 			{ _id: req.session.uid },
@@ -121,7 +121,7 @@ const modifyCourseDefault = async (req, res) => {
 			}
 		);
 
-		if (updateRes.result.n == 0) {
+		if (updateRes.matchedCount === 0) {
 			throw { status: 400, error: 'update course name failed' };
 		}
 
@@ -183,8 +183,8 @@ const addInstructor = async (req, res) => {
 			{ $addToSet: { instructors: newUser } }
 		);
 
-		if (!updateRes.result.ok) {
-			throw `add instructor failed, modifiedCount = ${updateRes.result}`;
+		if (!updateRes.acknowledged) {
+			throw `add instructor failed, modifiedCount = ${updateRes.modifiedCount}`;
 		}
 
 		// add course to instructor's course list, create user if not exist
@@ -194,8 +194,8 @@ const addInstructor = async (req, res) => {
 			{ upsert: true }
 		);
 
-		if (!updateRes.result.ok) {
-			throw `add course to instructor failed, ${updateRes.result}`;
+		if (!updateRes.acknowledged) {
+			throw `add course to instructor failed, modifiedCount = ${updateRes.modifiedCount}`;
 		}
 
 		res.send();

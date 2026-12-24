@@ -1,6 +1,9 @@
+#!/usr/bin/env bash
+set -e
+
 npm i
-cd client && npm i && cd ..
-cd instructor-client && npm i && cd ..
+(cd client && npm i)
+(cd instructor-client && npm i)
 
 # default location to store pdf files
 mkdir -p ~/.slidechat/files

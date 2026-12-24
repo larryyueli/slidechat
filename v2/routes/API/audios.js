@@ -77,7 +77,7 @@ const postAudio = async (req, res) => {
 				},
 			}
 		);
-		if (!updateRes.result.ok) {
+		if (!updateRes.acknowledged) {
 			throw 'audio upload failed';
 		}
 		res.send();
@@ -119,7 +119,7 @@ const deleteAudio = async (req, res) => {
 				},
 			}
 		);
-		if (!updateRes.result.ok) {
+		if (!updateRes.acknowledged) {
 			throw 'audio delete failed';
 		}
 
