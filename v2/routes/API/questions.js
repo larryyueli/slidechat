@@ -262,7 +262,7 @@ const reorderQuestions = async (req, res) => {
 			}
 		);
 
-		if (!updateRes.result.ok) {
+		if (!updateRes.acknowledged) {
 			throw { status: 400, error: 'change pages order failed' };
 		}
 

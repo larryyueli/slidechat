@@ -78,7 +78,7 @@ const setTitle = async (req, res) => {
 			{ $set: { title: title } }
 		);
 
-		if (updateRes.result.n == 0) {
+		if (updateRes.matchedCount === 0) {
 			throw { status: 400, error: 'set title failed' };
 		}
 
@@ -102,7 +102,7 @@ const setAnonymity = async (req, res) => {
 			{ $set: { anonymity: anonymity } }
 		);
 
-		if (updateRes.result.n == 0) {
+		if (updateRes.matchedCount === 0) {
 			throw { status: 400, error: 'set anonymity failed' };
 		}
 
@@ -126,7 +126,7 @@ const setDrawable = async (req, res) => {
 			{ $set: { drawable: drawable } }
 		);
 
-		if (updateRes.result.n == 0) {
+		if (updateRes.matchedCount === 0) {
 			throw { status: 400, error: 'set drawable failed' };
 		}
 
@@ -150,7 +150,7 @@ const setDownloadable = async (req, res) => {
 			{ $set: { notAllowDownload: !downloadable } }
 		);
 
-		if (updateRes.result.n == 0) {
+		if (updateRes.matchedCount === 0) {
 			throw { status: 400, error: 'set downloadable failed' };
 		}
 

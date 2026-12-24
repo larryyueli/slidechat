@@ -36,7 +36,7 @@ const uploadSlide = async (req, res) => {
 		});
 
 		// Step 2: use the id as the directory name, create a directory, move pdf to directory
-		const objID = insertRes.ops[0]._id;
+		const objID = insertRes.insertedId;
 		const id = objID.toHexString();
 		const dir = path.join(fileStorage, id);
 		const thumbnailDir = path.join(dir, 'thumbnails');
@@ -207,7 +207,7 @@ const replaceSlide = async (req, res) => {
 			);
 		}
 
-		if (updateRes.result.n == 0) {
+		if (updateRes.matchedCount === 0) {
 			throw { status: 400, error: 'upload new slide failed' };
 		}
 
@@ -238,7 +238,7 @@ const importSlide = async (req, res) => {
 
 		delete slide._id;
 		const copied = await slides.insertOne(slide);
-		const newObjID = copied.ops[0]._id;
+		const newObjID = copied.insertedId;
 		const newID = newObjID.toHexString();
 		const newDir = path.join(fileStorage, newID);
 		const dir = path.join(fileStorage, sid);
@@ -260,7 +260,7 @@ const importSlide = async (req, res) => {
 			{ _id: ObjectId.createFromHexString(cid) },
 			{ $push: { slides: newID } }
 		);
-		if (!updateRes.result.ok) {
+		if (!updateRes.acknowledged) {
 			throw 'slide add to course failed';
 		}
 
