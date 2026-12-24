@@ -21,7 +21,7 @@
 		"express": "^4.22.3",
 		"express-fileupload": "^1.2.1",
 		"express-session": "^1.17.2",
-		"mongodb": "^4.1.1",
+		"mongodb": "^7.9.0",
 		"morgan": "^1.9.1",
 		"pm2": "^5.4.3",
 		"socket.io": "^4.5.3"
